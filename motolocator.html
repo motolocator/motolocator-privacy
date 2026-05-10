@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy — Motolocator</title>
+<style>
+  body { font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; max-width: 860px; margin: 24px auto; padding: 0 20px; color: #1f2937; line-height: 1.65; }
+  h1 { font-size: 1.8rem; border-bottom: 2px solid #2563eb; padding-bottom: 8px; }
+  h2 { margin-top: 2rem; color: #1e3a8a; font-size: 1.25rem; }
+  h3 { margin-top: 1.2rem; color: #374151; font-size: 1.05rem; }
+  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 0.95rem; }
+  th, td { border: 1px solid #d1d5db; padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #f3f4f6; }
+  code { background: #f3f4f6; padding: 1px 5px; border-radius: 3px; font-size: 0.9em; }
+  ul { padding-left: 1.4rem; }
+  .meta { color: #6b7280; font-size: 0.9rem; }
+  .note { background: #eff6ff; border-left: 4px solid #2563eb; padding: 10px 14px; margin: 1rem 0; }
+  a { color: #2563eb; }
+</style>
+</head>
+<body>
+
+<h1>Privacy Policy — Motolocator</h1>
+<p class="meta">Application: <strong>Motolocator</strong><br>
+Service domain: <strong>motolocator.id</strong><br>
+Effective date: May 10, 2026<br>
+Last updated: May 10, 2026</p>
+
+<div class="note">
+<strong>Quick summary:</strong> Motolocator is a <strong>monitoring client</strong> used to view the position and status of GPS hardware installed on your vehicles. The app <strong>does not track the user's phone location</strong>. The location data shown is transmitted by GPS devices in your vehicles to our servers via cellular networks, not from your phone's GPS sensor.
+</div>
+
+<h2>1. About This Application</h2>
+<p>Motolocator is a companion mobile application for a fleet management platform. Registered users (vehicle owners, company administrators, fleet managers) use this app to:</p>
+<ul>
+  <li>View vehicle positions on a real-time map;</li>
+  <li>Replay trip history (playback);</li>
+  <li>Receive notifications related to vehicles (speeding alerts, geofence events, status changes, etc.);</li>
+  <li>Manage vehicle data, geofences, POIs, drivers, service reminders, and device subscriptions;</li>
+  <li>Send commands to supported GPS devices (e.g. immobilizer/relay).</li>
+</ul>
+<p>Location data originates from <strong>GPS hardware</strong> installed in vehicles by customers/technicians. Those devices transmit telematics data directly to the platform server through cellular networks (GSM/GPRS/4G).</p>
+
+<h2>2. Data Controller</h2>
+<p>The platform operator providing the service to you (the tenant your account is registered with) acts as the data controller. For privacy questions, please contact your service provider, or email: <strong>privacy@motolocator.id</strong>.</p>
+
+<h2>3. Data We Collect</h2>
+
+<h3>3.1 Data you provide directly</h3>
+<ul>
+  <li><strong>Account credentials</strong>: email/username and password (passwords are never stored on the device in plain text; only session tokens are stored).</li>
+  <li><strong>User profile</strong>: name, phone number, profile picture (if uploaded).</li>
+  <li><strong>Vehicle &amp; operational data</strong>: license plate, device IMEI, geofences, POIs, driver data, service reminders, and any related information you input.</li>
+  <li><strong>Photos/images</strong> you voluntarily upload (e.g. vehicle photos, documents).</li>
+</ul>
+
+<h3>3.2 Data from vehicle GPS devices (not from your phone)</h3>
+<ul>
+  <li>GPS coordinates (latitude/longitude), speed, heading, and timestamps from devices installed in vehicles.</li>
+  <li>Device status: battery voltage, GSM signal, ignition state, and other events the device supports.</li>
+</ul>
+
+<h3>3.3 Technical app data</h3>
+<ul>
+  <li><strong>FCM Push Token</strong> (Firebase Cloud Messaging) for delivering notifications.</li>
+  <li><strong>App version</strong> and error logs for diagnostics (when enabled).</li>
+  <li>Authentication tokens and user preferences stored in your phone's secure storage.</li>
+</ul>
+
+<h3>3.4 Data we DO NOT collect</h3>
+<ul>
+  <li><strong>Your phone's GPS location</strong>. The app does not request location permissions (<code>ACCESS_FINE_LOCATION</code>/<code>ACCESS_COARSE_LOCATION</code>) and does not read your phone's position.</li>
+  <li>Contacts, calendar, SMS, call history, or other app data.</li>
+  <li>Browsing activity outside the app.</li>
+</ul>
+
+<h2>4. Android Permissions and Their Purpose</h2>
+<p>The following permissions are declared in <code>AndroidManifest.xml</code> with the reasons for use:</p>
+
+<table>
+  <thead>
+    <tr><th>Permission</th><th>Purpose</th><th>Shared with third parties?</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>INTERNET</code></td>
+      <td>Communicate with the platform server for login, fetching vehicle data, and rendering maps.</td>
+      <td>Only with the platform server &amp; Google Maps.</td>
+    </tr>
+    <tr>
+      <td><code>ACCESS_NETWORK_STATE</code></td>
+      <td>Detect internet connectivity status to display offline/online indicators and adjust WebSocket reconnect behavior.</td>
+      <td>No.</td>
+    </tr>
+    <tr>
+      <td><code>WAKE_LOCK</code></td>
+      <td>Briefly keep the WebSocket connection alive so real-time position updates do not drop while the screen dims. The phone is not kept awake continuously.</td>
+      <td>No.</td>
+    </tr>
+    <tr>
+      <td><code>POST_NOTIFICATIONS</code></td>
+      <td>Display push notifications (Android 13+) for vehicle alarms, geofence events, completed commands, chat messages, and service reminders.</td>
+      <td>No. Notification payloads are delivered via Firebase Cloud Messaging.</td>
+    </tr>
+    <tr>
+      <td><code>READ_EXTERNAL_STORAGE</code> / <code>WRITE_EXTERNAL_STORAGE</code></td>
+      <td>Save and read supporting files (e.g. exported reports, images chosen for upload). On modern Android, access is limited to scoped storage owned by the app.</td>
+      <td>No.</td>
+    </tr>
+    <tr>
+      <td><code>USE_FINGERPRINT</code></td>
+      <td>Unlock the app or confirm sensitive actions using fingerprint/biometrics. Biometric data <strong>never</strong> leaves your phone; only the verification result (true/false) is used.</td>
+      <td>No.</td>
+    </tr>
+    <tr>
+      <td><code>CAMERA</code></td>
+      <td>Take a photo directly for upload (e.g. vehicle photos, documents). Active only when you tap the camera button; no background recording.</td>
+      <td>No. Photos are sent to the platform server only if you upload them.</td>
+    </tr>
+    <tr>
+      <td><code>READ_MEDIA_IMAGES</code></td>
+      <td>Pick existing images from your phone's gallery for upload (Android 13+).</td>
+      <td>No. Only the image you select is sent to the server.</td>
+    </tr>
+    <tr>
+      <td><code>RECEIVE_BOOT_COMPLETED</code> (implicit, by <code>flutter_local_notifications</code>)</td>
+      <td>Re-schedule previously scheduled local notifications after the phone reboots.</td>
+      <td>No.</td>
+    </tr>
+    <tr>
+      <td><code>uses-feature</code> camera (optional)</td>
+      <td>Declares that the camera is not required, so the app can still be installed on devices without a camera.</td>
+      <td>—</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>5. How the App Works (Briefly)</h2>
+<ol>
+  <li>The user logs in with an account registered by the service administrator/operator.</li>
+  <li>The app opens secure connections (HTTPS + WebSocket TLS) to the platform server.</li>
+  <li>The server pushes the latest vehicle position data (sourced from in-vehicle GPS devices) for display on Google Maps.</li>
+  <li>Notifications are delivered through Firebase Cloud Messaging (FCM) to the user's phone.</li>
+  <li>User actions (subscribe to a plan, send a command, add a geofence, etc.) are sent back to the server through the REST API.</li>
+</ol>
+
+<h2>6. Third-Party Services</h2>
+<table>
+  <thead><tr><th>Service</th><th>Purpose</th><th>Data shared</th></tr></thead>
+  <tbody>
+    <tr>
+      <td>Google Maps SDK (Google LLC)</td>
+      <td>Render base maps, markers, polylines, and routes.</td>
+      <td>Map render requests. Subject to <a href="https://policies.google.com/privacy" target="_blank">Google's Privacy Policy</a>.</td>
+    </tr>
+    <tr>
+      <td>Firebase Cloud Messaging (Google LLC)</td>
+      <td>Deliver push notifications.</td>
+      <td>FCM token, notification payload. Subject to Firebase policies.</td>
+    </tr>
+    <tr>
+      <td>Motolocator backend (motolocator.id)</td>
+      <td>Store account, vehicle, telematics, subscription, transaction, and log data.</td>
+      <td>All operational data you input or generate.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>7. Data Storage &amp; Security</h2>
+<ul>
+  <li>Communication between the app and the server uses HTTPS/TLS.</li>
+  <li>Authentication tokens are stored in <em>secure storage</em> (Android Keystore) and cannot be read by other apps.</li>
+  <li>Telematics data is retained on the server for the period defined by the service operator (typically 3–24 months, depending on the plan).</li>
+  <li>Data access is protected by a multi-tenant role-based access control (RBAC) system.</li>
+</ul>
+
+<h2>8. Data Sharing</h2>
+<p>We <strong>do not sell</strong> your personal data. Data is only shared with:</p>
+<ul>
+  <li>Technical service providers (Google Maps, Firebase) only to the extent required for features to work;</li>
+  <li>The operator/tenant your account is registered with, according to your role on the platform;</li>
+  <li>Legal authorities, when required by applicable laws and regulations.</li>
+</ul>
+
+<h2>9. User Rights</h2>
+<p>You have the right to:</p>
+<ul>
+  <li>Access and update your profile data inside the app;</li>
+  <li>Request account deletion through your service administrator or via the email in Section 2;</li>
+  <li>Revoke permissions (camera, notifications, etc.) at any time through Android system settings. Revoking certain permissions may disable related features.</li>
+</ul>
+
+<h2>10. Children</h2>
+<p>This app is intended for adult business and professional users. We do not knowingly collect data from children under 13.</p>
+
+<h2>11. Policy Changes</h2>
+<p>We may update this policy from time to time. The latest version will be marked with the "Last updated" date at the top of the document.</p>
+
+<h2>12. Contact</h2>
+<p>Privacy questions: <strong>privacy@motolocator.id</strong></p>
+
+<hr>
+<p class="meta">© 2026 Motolocator. This document is available in English.</p>
+
+</body>
+</html>
